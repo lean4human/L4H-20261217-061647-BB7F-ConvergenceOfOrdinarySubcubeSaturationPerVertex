@@ -15,3 +15,23 @@ The finite-set repair argument and the cardinality estimate passed Lean 4.35.0 w
 The Python replay enumerates all edge subsets for $Q_2,Q_3$ and obtains minima 3 and 8. It also directly checks a minimum eight-edge $Q_3$ with all four crossing edges and two complementary matchings as layers. Each layer starts with two edges and requires one addition. The trace bound charges four edges and two suffice. Run **python3 replay_layer_repair.py** to reproduce the counts. [Replay](replay_layer_repair.py)
 
 If $G$ is minimizing, write $q_d=\operatorname{sat}(Q_d,Q_m)/2^d$. The bound gives $q_d\le q_{d+1}+(|R|-|A|)/2^{d+1}$. Controlling the positive part of this correction over dimensions remains open in this approach. The crossing-edge lower bound concerns constructions whose layers are already saturated. [Crossing-edge lower bound](https://github.com/lean4human/L4H-20261217-061647-BB7F-ConvergenceOfOrdinarySubcubeSaturationPerVertex/issues/2#issuecomment-7819277604) · [Source question](https://arxiv.org/pdf/1408.5488v2#page=17)
+
+## Regrouping the square-density estimates
+
+The square lower-bound argument assigns each layer vertex an endpoint
+in the cube. Lean sums the local inequality over those endpoints,
+including endpoints with empty fibers. Each layer vertex contributes
+its weight, score and constant term exactly once. Dividing by the
+number of cube vertices and combining the stated averages gives
+the bound $4.0205-(2.218/0.067655)R$. If $R$ tends to zero, the bound
+is eventually above $4.0205-\varepsilon$ for every positive
+$\varepsilon$.
+
+The three declarations use the local group inequality and graph
+count estimates as hypotheses. Lean verifies their summation and
+limiting implication. The graph estimates and convergence of the
+ordinary saturation sequence remain open in this draft. [Pinned square-density argument](https://github.com/AlyciaBHZ/L4H-20261217-061647-BB7F-ConvergenceOfOrdinarySubcubeSaturationPerVertex/blob/c4855e15af745946bb50abe27e9216bc8dabade0/research/square-density/SquareStrong.tex) · [Community result](https://github.com/lean4human/L4H-20261217-061647-BB7F-ConvergenceOfOrdinarySubcubeSaturationPerVertex/issues/2#issuecomment-7896750866)
+
+Check SquareDensityRegrouping.lean with Lean 4.35.0 at trust level
+zero and warnings treated as errors. The additions are shared under
+CC BY 4.0.
